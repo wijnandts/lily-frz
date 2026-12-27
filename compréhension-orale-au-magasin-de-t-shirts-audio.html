@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compréhension orale : Au magasin de T-shirts</title>
+    <style>
+      :root {
+        font-family: Inter, system-ui, sans-serif;
+        color: #111827;
+        background: #f4f6fb;
+      }
+      body { margin: 0; padding: 24px 16px 48px; }
+      .wrap { max-width: 760px; margin: 0 auto; }
+      h1 { font-size: 1.5rem; margin: 0 0 4px; }
+      .sub { color: #6b7280; margin: 0 0 20px; font-size: 0.95rem; }
+      .card {
+        background: #fff; border: 1px solid #e5e7eb; border-radius: 14px;
+        padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      }
+      .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      button {
+        border: none; border-radius: 10px; padding: 10px 16px; font-size: 0.95rem;
+        cursor: pointer; background: #2563eb; color: #fff; font-weight: 600;
+      }
+      button.secondary { background: #e0e7ff; color: #1e3a8a; }
+      button:disabled { opacity: 0.5; cursor: default; }
+      label { font-size: 0.9rem; color: #374151; }
+      input[type="range"] { accent-color: #2563eb; }
+      .status { font-size: 0.9rem; color: #6b7280; min-width: 140px; }
+      .line {
+        display: flex; gap: 10px; align-items: flex-start; padding: 10px 12px;
+        border-radius: 10px; margin-bottom: 6px; transition: background 0.2s;
+      }
+      .line.active { background: #dbeafe; }
+      .speaker { font-weight: 700; min-width: 78px; }
+      .speaker.vendeuse { color: #1d4ed8; }
+      .speaker.cliente { color: #be185d; }
+      .line .text { flex: 1; }
+      .line button {
+        background: #f1f5f9; color: #334155; padding: 4px 10px; font-size: 0.8rem;
+        border-radius: 8px;
+      }
+      .note { font-size: 0.85rem; color: #9ca3af; margin-top: 12px; }
+      details summary { cursor: pointer; font-weight: 600; color: #1e3a8a; }
+      table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+      td, th { border: 1px solid #e5e7eb; padding: 6px 10px; text-align: left; }
+      .hidden-text .text { filter: blur(5px); cursor: pointer; }
+      .hidden-text .text.revealed { filter: none; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>🎧 Compréhension orale : Au magasin de T-shirts</h1>
+      <p class="sub">Niveau A1 (9e classe, débutants) · Écoutez le dialogue et répondez. Astuce : masquez le texte pendant la première écoute !</p>
+
+      <div class="card">
+        <div class="controls">
+          <button id="playAll">▶️ Tout écouter</button>
+          <button id="stop" class="secondary">⏹️ Stop</button>
+          <button id="hide" class="secondary">🙈 Masquer le texte</button>
+          <label for="rate">Vitesse : <span id="rateVal">0.9</span></label>
+          <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.9" />
+          <span class="status" id="status">Prêt</span>
+        </div>
+        <p class="note">💡 Utilise la synthèse vocale de ton navigateur. Pour une voix française, utilise Chrome ou Edge. Astuce pour la classe : vitesse 0,8 à la première écoute, puis 1,0 à la deuxième. Vendeuse et cliente ont deux voix différentes.</p>
+      </div>
+
+      <div class="card" id="dialogueCard"></div>
+
+      <div class="card">
+        <details>
+          <summary>✅❌ Exercice 1 : Vrai ou faux ?</summary>
+          <table>
+            <tr><th></th><th>Affirmation</th><th>V</th><th>F</th></tr>
+            <tr><td>1</td><td>La cliente cherche un T-shirt.</td><td>☐</td><td>☐</td></tr>
+            <tr><td>2</td><td>Elle veut un T-shirt vert.</td><td>☐</td><td>☐</td></tr>
+            <tr><td>3</td><td>Elle veut la taille M.</td><td>☐</td><td>☐</td></tr>
+            <tr><td>4</td><td>Le T-shirt coûte dix euros.</td><td>☐</td><td>☐</td></tr>
+            <tr><td>5</td><td>Elle paye en espèces.</td><td>☐</td><td>☐</td></tr>
+            <tr><td>6</td><td>Elle dit « Merci beaucoup ».</td><td>☐</td><td>☐</td></tr>
+          </table>
+        </details>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary>✍️ Exercice 2 : Complète ! (Combien / couleur / taille / carte / bleu)</summary>
+          <table>
+            <tr><td>1</td><td>Quelle ______ voulez-vous ?</td></tr>
+            <tr><td>2</td><td>Je voudrais un T-shirt ______.</td></tr>
+            <tr><td>3</td><td>Et quelle ______ ?</td></tr>
+            <tr><td>4</td><td>C'est ______ ?</td></tr>
+            <tr><td>5</td><td>Vous payez par ______ ?</td></tr>
+          </table>
+        </details>
+      </div>
+
+      <div class="card">
+        <details>
+          <summary>📝 Corrigé (après l'écoute !)</summary>
+          <p><b>Ex. 1 :</b> 1 V · 2 F (bleu) · 3 V · 4 V · 5 F (par carte) · 6 V</p>
+          <p><b>Ex. 2 :</b> 1 couleur · 2 bleu · 3 taille · 4 combien · 5 carte</p>
+        </details>
+      </div>
+    </div>
+
+    <script>
+      const dialogue = [
+        ["Vendeuse", "Bonjour ! Je peux vous aider ?"],
+        ["Cliente", "Bonjour ! Je cherche un T-shirt, s'il vous plaît."],
+        ["Vendeuse", "Oui, bien sûr ! Quelle couleur voulez-vous ?"],
+        ["Cliente", "Je voudrais un T-shirt bleu."],
+        ["Vendeuse", "Très bien. Et quelle taille ?"],
+        ["Cliente", "Taille M, s'il vous plaît."],
+        ["Vendeuse", "Voilà un T-shirt bleu, taille M. Il est très joli."],
+        ["Cliente", "Oh, oui, il est super ! C'est combien ?"],
+        ["Vendeuse", "Dix euros."],
+        ["Cliente", "D'accord, je prends le T-shirt."],
+        ["Vendeuse", "Vous payez par carte ou en espèces ?"],
+        ["Cliente", "Par carte, s'il vous plaît."],
+        ["Vendeuse", "Très bien. Voilà votre T-shirt. Bonne journée !"],
+        ["Cliente", "Merci beaucoup ! Au revoir !"]
+      ];
+
+      const card = document.getElementById("dialogueCard");
+      dialogue.forEach(function (pair) {
+        var sp = pair[0], txt = pair[1];
+        var row = document.createElement("div");
+        row.className = "line";
+        row.innerHTML = '<span class="speaker ' + (sp === "Vendeuse" ? "vendeuse" : "cliente") + '">' + sp + '</span>' +
+          '<span class="text">' + txt + '</span>' +
+          '<button title="Écouter cette réplique">▶</button>';
+        var rows = Array.prototype.slice.call(card.querySelectorAll(".line"));
+        var idx = dialogue.indexOf(pair);
+        row.querySelector("button").addEventListener("click", function () { playLine(idx, true); });
+        row.querySelector(".text").addEventListener("click", function () { this.classList.toggle("revealed"); });
+        card.appendChild(row);
+      });
+
+      var rateInput = document.getElementById("rate");
+      var rateVal = document.getElementById("rateVal");
+      rateInput.addEventListener("input", function () { rateVal.textContent = rateInput.value; });
+
+      var voiceA = null, voiceB = null, twoVoices = false;
+      function loadVoices() {
+        var all = speechSynthesis.getVoices();
+        var fr = all.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf("fr") === 0; });
+        // deux voix distinctes si possible, sinon même voix avec des hauteurs différentes
+        if (fr.length >= 2) {
+          voiceA = fr[0];
+          voiceB = fr[1];
+          twoVoices = true;
+        } else if (fr.length === 1) {
+          voiceA = voiceB = fr[0];
+          twoVoices = false;
+        } else {
+          voiceA = voiceB = null;
+          twoVoices = false;
+        }
+      }
+      loadVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+
+      // Le texte affiché « Taille M » doit être prononcé « taille emme » (lettre M)
+      function spokenText(txt) {
+        return txt.replace(/\bTaille M\b/g, "taille emme").replace(/\btaille M\b/g, "taille emme");
+      }
+
+      function speak(text, voice, cb, pitch) {
+        var u = new SpeechSynthesisUtterance(spokenText(text));
+        u.lang = "fr-FR";
+        if (voice) u.voice = voice;
+        u.rate = parseFloat(rateInput.value);
+        u.pitch = pitch || 1;
+        u.onend = cb;
+        u.onerror = cb;
+        speechSynthesis.speak(u);
+      }
+
+      var statusEl = document.getElementById("status");
+      var playing = false;
+
+      function playLine(i, single) {
+        var rows = document.querySelectorAll(".line");
+        if (single) {
+          speechSynthesis.cancel();
+          playing = false;
+        }
+        rows.forEach(function (r) { r.classList.remove("active"); });
+        if (i >= dialogue.length) {
+          playing = false;
+          statusEl.textContent = "Terminé ✅";
+          return;
+        }
+        rows[i].classList.add("active");
+        statusEl.textContent = "Réplique " + (i + 1) + "/" + dialogue.length;
+        var v = dialogue[i][0] === "Vendeuse" ? voiceA : voiceB;
+        // si une seule voix : hauteurs différentes pour vendeuse et cliente
+        var p = dialogue[i][0] === "Vendeuse" ? 0.85 : 1.25;
+        speak(dialogue[i][1], v, function () {
+          if (playing) playLine(i + 1);
+        }, twoVoices ? 1 : p);
+      }
+
+      document.getElementById("playAll").addEventListener("click", function () {
+        loadVoices();
+        playing = true;
+        playLine(0, false);
+      });
+      document.getElementById("stop").addEventListener("click", function () {
+        playing = false;
+        speechSynthesis.cancel();
+        statusEl.textContent = "Arrêté";
+        document.querySelectorAll(".line").forEach(function (r) { r.classList.remove("active"); });
+      });
+
+      var hideBtn = document.getElementById("hide");
+      hideBtn.addEventListener("click", function () {
+        var on = card.classList.toggle("hidden-text");
+        hideBtn.textContent = on ? "👀 Montrer le texte" : "🙈 Masquer le texte";
+        if (!on) card.querySelectorAll(".text").forEach(function (t) { t.classList.remove("revealed"); });
+      });
+    </script>
+  </body>
+</html>
