@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Compréhension orale : Les vêtements</title>
+    <style>
+      :root {
+        font-family: Inter, system-ui, sans-serif;
+        color: #111827;
+        background: #f4f6fb;
+      }
+      body { margin: 0; padding: 24px 16px 48px; }
+      .wrap { max-width: 760px; margin: 0 auto; }
+      h1 { font-size: 1.5rem; margin: 0 0 4px; }
+      .sub { color: #6b7280; margin: 0 0 20px; font-size: 0.95rem; }
+      .card {
+        background: #fff; border: 1px solid #e5e7eb; border-radius: 14px;
+        padding: 18px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+      }
+      .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+      button {
+        border: none; border-radius: 10px; padding: 10px 16px; font-size: 0.95rem;
+        cursor: pointer; background: #2563eb; color: #fff; font-weight: 600;
+      }
+      button.secondary { background: #e0e7ff; color: #1e3a8a; }
+      .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+      .tabs button { background: #f1f5f9; color: #334155; font-size: 0.9rem; padding: 8px 12px; }
+      .tabs button.active { background: #2563eb; color: #fff; }
+      .tabs button.solved::after { content: " ✅"; }
+      label { font-size: 0.9rem; color: #374151; }
+      input[type="range"] { accent-color: #2563eb; }
+      .status { font-size: 0.9rem; color: #6b7280; min-width: 140px; }
+      .note { font-size: 0.85rem; color: #9ca3af; margin-top: 12px; }
+      table { border-collapse: collapse; width: 100%; font-size: 0.92rem; }
+      td, th { border: 1px solid #e5e7eb; padding: 6px 10px; text-align: left; }
+      td.vf {
+        cursor: pointer; font-weight: 700; text-align: center; color: #94a3b8;
+        user-select: none; min-width: 44px;
+      }
+      td.vf.selected { background: #dbeafe; color: #1e3a8a; }
+      td.vf.ok { background: #dcfce7; color: #166534; }
+      td.vf.ko { background: #fee2e2; color: #991b1b; }
+      #ex2 td.ok { background: #dcfce7; }
+      #ex2 td.ko { background: #fee2e2; }
+      select {
+        border: 1px solid #cbd5e1; border-radius: 8px; padding: 4px 8px;
+        font-size: 0.92rem; background: #f8fafc;
+      }
+      .exo-title { font-weight: 700; color: #1e3a8a; margin-bottom: 8px; }
+      .exo { margin-top: 16px; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>🎧 Compréhension orale : Au magasin de vêtements</h1>
+      <p class="sub">Niveau A1 (9e classe, débutants) · 5 dialogues · Écoute et réponds ! Le texte des dialogues n'est pas affiché.</p>
+
+      <div class="card">
+        <div class="tabs" id="tabs"></div>
+      </div>
+
+      <div class="card">
+        <p class="exo-title" id="dTitle"></p>
+        <div class="controls">
+          <button id="playAll">▶️ Écoute n° 1</button>
+          <button id="playAll2">▶️ Écoute n° 2</button>
+          <button id="stop" class="secondary">⏹️ Stop</button>
+          <label for="rate">Vitesse : <span id="rateVal">0.9</span></label>
+          <input type="range" id="rate" min="0.6" max="1.2" step="0.1" value="0.9" />
+          <span class="status" id="status">Prêt</span>
+        </div>
+        <p class="note">💡 Pour une voix française de qualité, utilise Chrome ou Edge. Astuce : vitesse 0,8 à la première écoute, puis 1,0 à la deuxième. Vendeuse et cliente ont deux voix différentes.</p>
+      </div>
+
+      <div class="card" id="exoCard">
+        <div class="exo">
+          <p class="exo-title">✅❌ Exercice 1 : Vrai ou faux ? (Clique sur V ou F)</p>
+          <table id="ex1"></table>
+        </div>
+        <div class="exo">
+          <p class="exo-title">✍️ Exercice 2 : Complète ! (Choisis le mot juste)</p>
+          <table id="ex2"></table>
+          <div class="controls" style="margin-top:12px">
+            <button id="check">🔍 Vérifier mes réponses</button>
+            <span class="status" id="checkStatus">Le corrigé s'affiche quand tout est juste !</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" id="corrigeCard" style="display:none"></div>
+    </div>
+
+    <script>
+      // ---------------- Données : 5 dialogues ----------------
+      var lessons = [
+        {
+          titre: "Dialogue 1 : Un T-shirt bleu",
+          dialogue: [
+            ["Vendeuse", "Bonjour ! Je peux vous aider ?"],
+            ["Cliente", "Bonjour ! Je cherche un T-shirt, s'il vous plaît."],
+            ["Vendeuse", "Oui, bien sûr ! Quelle couleur voulez-vous ?"],
+            ["Cliente", "Je voudrais un T-shirt bleu."],
+            ["Vendeuse", "Très bien. Et quelle taille ?"],
+            ["Cliente", "Taille M, s'il vous plaît."],
+            ["Vendeuse", "Voilà un T-shirt bleu, taille M. Il est très joli."],
+            ["Cliente", "Oh, oui, il est super ! C'est combien ?"],
+            ["Vendeuse", "Dix euros."],
+            ["Cliente", "D'accord, je prends le T-shirt."],
+            ["Vendeuse", "Vous payez par carte ou en espèces ?"],
+            ["Cliente", "Par carte, s'il vous plaît."],
+            ["Vendeuse", "Très bien. Voilà votre T-shirt. Bonne journée !"],
+            ["Cliente", "Merci beaucoup ! Au revoir !"]
+          ],
+          ex1: [
+            ["La cliente cherche un T-shirt.", "V"],
+            ["Elle veut un T-shirt vert.", "F"],
+            ["Elle veut la taille M.", "V"],
+            ["Le T-shirt coûte dix euros.", "V"],
+            ["Elle paye par carte.", "V"]
+          ],
+          ex2: [
+            ["Quelle ______ voulez-vous ?", "couleur", ["couleur", "taille", "bleu", "combien", "carte"]],
+            ["Je voudrais un T-shirt ______.", "bleu", ["couleur", "taille", "bleu", "combien", "carte"]],
+            ["Et quelle ______ ?", "taille", ["couleur", "taille", "bleu", "combien", "carte"]],
+            ["C'est ______ ?", "combien", ["couleur", "taille", "bleu", "combien", "carte"]],
+            ["Vous payez par ______ ?", "carte", ["couleur", "taille", "bleu", "combien", "carte"]]
+          ],
+          corrige: "<b>Ex. 1 :</b> 1 V · 2 F (bleu) · 3 V · 4 V · 5 V &nbsp;|&nbsp; <b>Ex. 2 :</b> couleur, bleu, taille, combien, carte"
+        },
+        {
+          titre: "Dialogue 2 : Un pull vert",
+          dialogue: [
+            ["Vendeuse", "Bonjour ! Je peux vous aider ?"],
+            ["Cliente", "Oui, bonjour. Je cherche un pull, s'il vous plaît."],
+            ["Vendeuse", "Bien sûr ! Quelle couleur voulez-vous ?"],
+            ["Cliente", "Je voudrais un pull vert."],
+            ["Vendeuse", "Très bien. Et quelle taille ?"],
+            ["Cliente", "Taille S, s'il vous plaît."],
+            ["Vendeuse", "Voilà un pull vert, taille S. Il est très chaud."],
+            ["Cliente", "Super ! C'est combien ?"],
+            ["Vendeuse", "Quinze euros."],
+            ["Cliente", "D'accord, je prends le pull."],
+            ["Vendeuse", "Vous payez par carte ou en espèces ?"],
+            ["Cliente", "En espèces. Voilà quinze euros."],
+            ["Vendeuse", "Parfait ! Merci et bonne journée !"],
+            ["Cliente", "Merci ! Au revoir !"]
+          ],
+          ex1: [
+            ["La cliente cherche une jupe.", "F"],
+            ["Elle veut un pull vert.", "V"],
+            ["Elle veut la taille S.", "V"],
+            ["Le pull coûte quinze euros.", "V"],
+            ["Elle paye par carte.", "F"]
+          ],
+          ex2: [
+            ["Je cherche un ______, s'il vous plaît.", "pull", ["pull", "taille", "chaud", "combien", "prends"]],
+            ["Et quelle ______ ?", "taille", ["pull", "taille", "chaud", "combien", "prends"]],
+            ["Il est très ______.", "chaud", ["pull", "taille", "chaud", "combien", "prends"]],
+            ["C'est ______ ?", "combien", ["pull", "taille", "chaud", "combien", "prends"]],
+            ["Je ______ le pull.", "prends", ["pull", "taille", "chaud", "combien", "prends"]]
+          ],
+          corrige: "<b>Ex. 1 :</b> 1 F (un pull) · 2 V · 3 V · 4 V · 5 F (en espèces) &nbsp;|&nbsp; <b>Ex. 2 :</b> pull, taille, chaud, combien, prends"
+        },
+        {
+          titre: "Dialogue 3 : Une jupe rouge",
+          dialogue: [
+            ["Vendeuse", "Bonjour madame, je peux vous aider ?"],
+            ["Cliente", "Bonjour ! Je cherche une jupe, s'il vous plaît."],
+            ["Vendeuse", "Très bien ! Quelle couleur voulez-vous ?"],
+            ["Cliente", "Rouge, s'il vous plaît."],
+            ["Vendeuse", "Et quelle taille ? Trente-six, trente-huit ou quarante ?"],
+            ["Cliente", "Taille trente-huit."],
+            ["Vendeuse", "Voilà une jupe rouge, taille trente-huit. Elle est très jolie."],
+            ["Cliente", "Oh oui, elle est magnifique ! C'est combien ?"],
+            ["Vendeuse", "Douze euros."],
+            ["Cliente", "Parfait ! Je prends la jupe."],
+            ["Vendeuse", "Vous payez par carte ou en espèces ?"],
+            ["Cliente", "Par carte, s'il vous plaît."],
+            ["Vendeuse", "Très bien. Voilà votre jupe. Au revoir !"],
+            ["Cliente", "Merci beaucoup ! Au revoir !"]
+          ],
+          ex1: [
+            ["La cliente cherche une jupe rouge.", "V"],
+            ["Elle veut la taille 36.", "F"],
+            ["La jupe coûte douze euros.", "V"],
+            ["Elle paye en espèces.", "F"],
+            ["La jupe est magnifique.", "V"]
+          ],
+          ex2: [
+            ["Quelle ______ voulez-vous ?", "couleur", ["couleur", "jolie", "prends", "combien", "carte"]],
+            ["Elle est très ______.", "jolie", ["couleur", "jolie", "prends", "combien", "carte"]],
+            ["Je ______ la jupe.", "prends", ["couleur", "jolie", "prends", "combien", "carte"]],
+            ["C'est ______ ?", "combien", ["couleur", "jolie", "prends", "combien", "carte"]],
+            ["Par ______, s'il vous plaît.", "carte", ["couleur", "jolie", "prends", "combien", "carte"]]
+          ],
+          corrige: "<b>Ex. 1 :</b> 1 V · 2 F (38) · 3 V · 4 F (par carte) · 5 V &nbsp;|&nbsp; <b>Ex. 2 :</b> couleur, jolie, prends, combien, carte"
+        },
+        {
+          titre: "Dialogue 4 : Un jean noir",
+          dialogue: [
+            ["Vendeuse", "Bonjour ! Je peux vous aider ?"],
+            ["Cliente", "Oui, je cherche un jean, s'il vous plaît."],
+            ["Vendeuse", "Bien sûr. Quelle couleur voulez-vous ?"],
+            ["Cliente", "Noir, s'il vous plaît."],
+            ["Vendeuse", "Et quelle taille ?"],
+            ["Cliente", "Taille quarante."],
+            ["Vendeuse", "Voilà un jean noir, taille quarante."],
+            ["Cliente", "Il est super ! C'est combien ?"],
+            ["Vendeuse", "Vingt euros."],
+            ["Cliente", "Ouf, c'est cher ! Bon, d'accord, je prends le jean."],
+            ["Vendeuse", "Vous payez par carte ou en espèces ?"],
+            ["Cliente", "En espèces. Voilà vingt euros."],
+            ["Vendeuse", "Merci beaucoup ! Au revoir !"],
+            ["Cliente", "Au revoir !"]
+          ],
+          ex1: [
+            ["La cliente cherche un jean noir.", "V"],
+            ["Elle veut la taille 40.", "V"],
+            ["Le jean coûte vingt euros.", "V"],
+            ["Elle trouve que c'est pas cher.", "F"],
+            ["Elle paye en espèces.", "V"]
+          ],
+          ex2: [
+            ["Je cherche un ______, s'il vous plaît.", "jean", ["jean", "taille", "cher", "prends", "vingt"]],
+            ["Et quelle ______ ?", "taille", ["jean", "taille", "cher", "prends", "vingt"]],
+            ["C'est ______ !", "cher", ["jean", "taille", "cher", "prends", "vingt"]],
+            ["D'accord, je ______ le jean.", "prends", ["jean", "taille", "cher", "prends", "vingt"]],
+            ["Voilà ______ euros.", "vingt", ["jean", "taille", "cher", "prends", "vingt"]]
+          ],
+          corrige: "<b>Ex. 1 :</b> 1 V · 2 V · 3 V · 4 F (c'est cher) · 5 V &nbsp;|&nbsp; <b>Ex. 2 :</b> jean, taille, cher, prends, vingt"
+        },
+        {
+          titre: "Dialogue 5 : Une casquette blanche",
+          dialogue: [
+            ["Vendeuse", "Bonjour ! Je peux vous aider ?"],
+            ["Cliente", "Bonjour ! Je cherche une casquette, s'il vous plaît."],
+            ["Vendeuse", "Bien sûr ! Quelle couleur voulez-vous ?"],
+            ["Cliente", "Blanche, s'il vous plaît."],
+            ["Vendeuse", "Voilà une casquette blanche. Elle est super !"],
+            ["Cliente", "Oui, j'adore ! C'est combien ?"],
+            ["Vendeuse", "Cinq euros."],
+            ["Cliente", "Oh, c'est pas cher ! Je prends la casquette."],
+            ["Vendeuse", "Super ! Vous payez comment ?"],
+            ["Cliente", "Par carte, s'il vous plaît."],
+            ["Vendeuse", "Très bien. Merci et à bientôt !"],
+            ["Cliente", "Merci ! Au revoir !"]
+          ],
+          ex1: [
+            ["La cliente cherche une casquette blanche.", "V"],
+            ["La casquette coûte cinq euros.", "V"],
+            ["Elle paye en espèces.", "F"],
+            ["Elle adore la casquette.", "V"],
+            ["La casquette est noire.", "F"]
+          ],
+          ex2: [
+            ["Je ______ une casquette.", "cherche", ["cherche", "cher", "adore", "comment", "carte"]],
+            ["C'est pas ______ !", "cher", ["cherche", "cher", "adore", "comment", "carte"]],
+            ["J'______ la casquette !", "adore", ["cherche", "cher", "adore", "comment", "carte"]],
+            ["Vous payez ______ ?", "comment", ["cherche", "cher", "adore", "comment", "carte"]],
+            ["Par ______, s'il vous plaît.", "carte", ["cherche", "cher", "adore", "comment", "carte"]]
+          ],
+          corrige: "<b>Ex. 1 :</b> 1 V · 2 V · 3 F (par carte) · 4 V · 5 F (blanche) &nbsp;|&nbsp; <b>Ex. 2 :</b> cherche, cher, adore, comment, carte"
+        }
+      ];
+
+      var current = 0;
+      var solved = [false, false, false, false, false];
+
+      // ---------------- Onglets ----------------
+      var tabsEl = document.getElementById("tabs");
+      lessons.forEach(function (l, i) {
+        var b = document.createElement("button");
+        b.textContent = l.titre.replace("Dialogue " + (i + 1) + " : ", "");
+        if (i === 0) b.classList.add("active");
+        b.addEventListener("click", function () { showLesson(i); });
+        tabsEl.appendChild(b);
+      });
+
+      function showLesson(i) {
+        current = i;
+        speechSynthesis.cancel();
+        playing = false;
+        document.getElementById("status").textContent = "Prêt";
+        var buttons = tabsEl.querySelectorAll("button");
+        buttons.forEach(function (b, j) {
+          b.classList.toggle("active", j === i);
+          b.classList.toggle("solved", solved[j]);
+        });
+        document.getElementById("dTitle").textContent = lessons[i].titre;
+        buildExercises(i);
+      }
+
+      // ---------------- Exercices ----------------
+      function buildExercises(i) {
+        var l = lessons[i];
+        var ex1 = document.getElementById("ex1");
+        ex1.innerHTML = "";
+        l.ex1.forEach(function (item, n) {
+          var tr = document.createElement("tr");
+          tr.setAttribute("data-sol", item[1]);
+          tr.innerHTML = "<td>" + (n + 1) + "</td><td>" + item[0] + "</td>" +
+            '<td class="vf">V</td><td class="vf">F</td>';
+          var cells = tr.querySelectorAll("td.vf");
+          cells.forEach(function (cell) {
+            cell.addEventListener("click", function () {
+              cells.forEach(function (c) { c.classList.remove("selected"); });
+              cell.classList.add("selected");
+            });
+          });
+          ex1.appendChild(tr);
+        });
+        var ex2 = document.getElementById("ex2");
+        ex2.innerHTML = "";
+        l.ex2.forEach(function (item, n) {
+          var opts = item[2].map(function (o) {
+            return '<option value="' + o + '">' + o + "</option>";
+          }).join("");
+          var tr = document.createElement("tr");
+          tr.innerHTML = "<td>" + (n + 1) + "</td><td>" +
+            item[0].replace("______", '<select data-sol="' + item[1] + '"><option value="">…</option>' + opts + "</select>") +
+            "</td>";
+          ex2.appendChild(tr);
+        });
+        document.getElementById("checkStatus").textContent = "Le corrigé s'affiche quand tout est juste !";
+        var card = document.getElementById("corrigeCard");
+        card.style.display = "none";
+      }
+
+      document.getElementById("check").addEventListener("click", function () {
+        var total = 0, correct = 0;
+        var rows = document.querySelectorAll("#ex1 tr[data-sol]");
+        rows.forEach(function (row) {
+          total++;
+          var cells = row.querySelectorAll("td.vf");
+          cells.forEach(function (c) { c.classList.remove("ok", "ko"); });
+          var sel = row.querySelector("td.vf.selected");
+          if (sel) {
+            var good = (sel.textContent.trim() === row.getAttribute("data-sol"));
+            sel.classList.add(good ? "ok" : "ko");
+            if (good) correct++;
+          }
+        });
+        document.querySelectorAll("#ex2 select[data-sol]").forEach(function (s) {
+          total++;
+          var td = s.closest("td");
+          td.classList.remove("ok", "ko");
+          if (s.value) {
+            var good = (s.value === s.getAttribute("data-sol"));
+            td.classList.add(good ? "ok" : "ko");
+            if (good) correct++;
+          }
+        });
+        var checkStatus = document.getElementById("checkStatus");
+        if (correct === total) {
+          checkStatus.textContent = "🎉 Tout est juste !";
+          solved[current] = true;
+          tabsEl.querySelectorAll("button").forEach(function (b, j) { b.classList.toggle("solved", solved[j]); });
+          var card = document.getElementById("corrigeCard");
+          card.innerHTML = "<p><b>📝 Corrigé – " + lessons[current].titre + " :</b></p><p>" + lessons[current].corrige + "</p><p>🎉 Félicitations, tu as tout résolu !</p>";
+          card.style.display = "";
+          card.scrollIntoView({ behavior: "smooth" });
+        } else {
+          checkStatus.textContent = "✅ " + correct + " / " + total + " réponses justes – réessaie !";
+        }
+      });
+
+      // ---------------- Audio ----------------
+      var rateInput = document.getElementById("rate");
+      var rateVal = document.getElementById("rateVal");
+      rateInput.addEventListener("input", function () { rateVal.textContent = rateInput.value; });
+
+      var voiceA = null, voiceB = null, twoVoices = false;
+      function loadVoices() {
+        var all = speechSynthesis.getVoices();
+        var fr = all.filter(function (v) { return v.lang && v.lang.toLowerCase().indexOf("fr") === 0; });
+        if (fr.length >= 2) {
+          voiceA = fr[0];
+          voiceB = fr[1];
+          twoVoices = true;
+        } else if (fr.length === 1) {
+          voiceA = voiceB = fr[0];
+          twoVoices = false;
+        } else {
+          voiceA = voiceB = null;
+          twoVoices = false;
+        }
+      }
+      loadVoices();
+      if (speechSynthesis.onvoiceschanged !== undefined) speechSynthesis.onvoiceschanged = loadVoices;
+
+      function spokenText(txt) {
+        return txt.replace(/\btaille M\b/gi, "taille emme").replace(/\btaille S\b/gi, "taille esse");
+      }
+
+      function speak(text, voice, cb, pitch) {
+        var u = new SpeechSynthesisUtterance(spokenText(text));
+        u.lang = "fr-FR";
+        if (voice) u.voice = voice;
+        u.rate = parseFloat(rateInput.value);
+        u.pitch = pitch || 1;
+        u.onend = cb;
+        u.onerror = cb;
+        speechSynthesis.speak(u);
+      }
+
+      var statusEl = document.getElementById("status");
+      var playing = false;
+
+      function playLine(i) {
+        var d = lessons[current].dialogue;
+        if (i >= d.length) {
+          playing = false;
+          statusEl.textContent = "Terminé ✅";
+          return;
+        }
+        var v = d[i][0] === "Vendeuse" ? voiceA : voiceB;
+        var p = d[i][0] === "Vendeuse" ? 0.85 : 1.25;
+        speak(d[i][1], v, function () {
+          if (playing) playLine(i + 1);
+        }, twoVoices ? 1 : p);
+      }
+
+      function startListening(label) {
+        loadVoices();
+        speechSynthesis.cancel();
+        playing = true;
+        statusEl.textContent = "🎧 " + label;
+        playLine(0);
+      }
+
+      document.getElementById("playAll").addEventListener("click", function () {
+        startListening("Écoute n° 1 en cours…");
+      });
+      document.getElementById("playAll2").addEventListener("click", function () {
+        startListening("Écoute n° 2 en cours…");
+      });
+      document.getElementById("stop").addEventListener("click", function () {
+        playing = false;
+        speechSynthesis.cancel();
+        statusEl.textContent = "Arrêté";
+      });
+
+      showLesson(0);
+    </script>
+  </body>
+</html>
